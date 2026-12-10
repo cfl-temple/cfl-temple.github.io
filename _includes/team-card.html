@@ -1,0 +1,34 @@
+<div class="team-card">
+  <a href="{{ site.baseurl }}{{ include.member.url }}" class="team-card-photo-link">
+    {% assign team_card_image_file = site.static_files | where_exp: "file", "file.path == include.image_rel_path" | first %}
+    {% if team_card_image_file %}
+    <img class="team-card-photo" src="{{ site.baseurl }}{{ include.image_rel_path }}" alt="{{ include.member.title }}">
+    {% else %}
+    <span class="team-card-photo team-card-photo-placeholder">{{ include.member.title | slice: 0, 1 }}</span>
+    {% endif %}
+  </a>
+  <h4 class="team-card-name"><a href="{{ site.baseurl }}{{ include.member.url }}">{{ include.member.title }}</a></h4>
+  <p class="team-card-role">
+    {{ include.member.role }}{% if include.show_grad_year and include.member.grad_year %} &middot; Class of {{ include.member.grad_year }}{% endif %}
+  </p>
+
+  {% assign team_card_desc = include.member.content | strip_html | strip_newlines | strip | truncatewords: 18 %}
+  {% if team_card_desc %}
+  <p class="team-card-desc">{{ team_card_desc }}</p>
+  {% endif %}
+
+  <div class="team-card-social">
+    {% include social-links.html social=include.member.social %}
+  </div>
+
+  {% if include.member.thesis %}
+  <div class="team-card-papers">
+    {% for item in include.member.thesis %}
+      {% include thesis-url.html item=item %}
+      <a class="team-card-paper" href="https://docs.google.com/viewer?url={{ pdf_url | url_encode }}&embedded=true" target="_blank" rel="noopener">
+        <i class="fas fa-file-pdf"></i> {{ item.title | truncate: 45 }}
+      </a>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
