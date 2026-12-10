@@ -2,7 +2,7 @@
 layout: member
 categories: [past]
 title: Krunal Cholera
-image: nobody.png
+image:
 role: Alumni
 permalink: /team/krunal-cholera
 grad_year: 2005

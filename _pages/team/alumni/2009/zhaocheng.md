@@ -2,7 +2,7 @@
 layout: member
 categories: [past]
 title: Zhao Cheng
-image: nobody.png
+image:
 role: Alumni
 permalink: /team/zhaocheng
 grad_year: 2009
